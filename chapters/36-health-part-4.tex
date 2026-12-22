@@ -1,0 +1,373 @@
+% Auto-generated class notes (serial lecture). Do not edit by hand.
+\chapter{Health --- Part 4}
+\label{ch:36-health-part-4}
+
+\section{AI in Health: Framework of Challenges}
+The challenges of applying AI in health are the same as the challenges of AI in general; AI is treated here as a topic in its own right.
+
+\begin{KeyConcept}
+\textbf{Initial framing.}
+\begin{itemize}
+\item \textbf{Data-related concerns} --- the first challenge.
+\item \textbf{Privacy} --- an emerging concern.
+\item \textbf{Technological constraints} --- India's AI systems' dependence on Western technologies.
+\end{itemize}
+\end{KeyConcept}
+
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\thead{Challenge} & \thead{Core concern} \\
+\midrule
+Technical & Clinical accuracy, patient safety and model reliability \\
+Ethical & Consent, autonomy and the human dimension of care \\
+Data governance & Privacy, cybersecurity and data ownership (DPDP Act) \\
+Legal & Liability for harm and regulatory gaps \\
+Equity & Digital divide between urban and backward regions \\
+Other & Upskilling, de-skilling, dependence and absorption capacity \\
+\bottomrule
+\end{tabularx}
+
+\begin{CriticalPoint}
+\textbf{Who builds the AI.}
+\begin{itemize}
+\item Most AI work is done by \textbf{private players} --- ChatGPT, Anthropic --- with whom one must sign a contract.
+\item Indian alternatives exist: \textbf{Bhashini} (built by the Indian government), \textbf{Sarvam AI}, \textbf{Hanuman AI}, and many other Indian companies working in AI and taking funding.
+\end{itemize}
+\end{CriticalPoint}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item AI challenges in health = AI challenges in general.
+\item Initial trio: data-related concerns, privacy, and dependence on Western technology.
+\item Six categories: technical, ethical, data governance, legal, equity, other.
+\item AI is dominated by private players (ChatGPT, Anthropic); Indian options include Bhashini, Sarvam AI and Hanuman AI.
+\item The categories are then taken up one by one.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Technical Challenges}
+Technical challenges are the first category, and its issues are taken up one by one.
+
+\subsection{Clinical Accuracy and Patient Safety}
+
+The first issue is \textbf{clinical accuracy and patient safety} --- AI can generate false positives, false negatives or incorrect clinical recommendations.
+
+\begin{ComparisonBox}
+\textbf{False positive vs false negative.}
+\begin{itemize}
+\item \textbf{False positive}: AI reports a disease the patient does not have --- e.g., a chest scan flagged for TB in a person who has no TB.
+\item \textbf{False negative}: AI misses a disease the patient actually has.
+\end{itemize}
+\end{ComparisonBox}
+
+\begin{itemize}
+\item AI can also make an \textbf{incorrect clinical recommendation}.
+\end{itemize}
+
+\begin{ExampleBox}
+An error in detection can delay treatment --- for example, in cancer or TB.
+\end{ExampleBox}
+
+\subsection{Data Diversity and Generalisability}
+
+\begin{itemize}
+\item The AI model's algorithm may not factor in \textbf{genetic, regional, gender and cultural diversity}.
+\item A model trained on one dataset \textbf{may not perform elsewhere}.
+\item Models are trained on \textbf{limited data} --- ChatGPT is the best example; it was historically trained on a limited set of people and does not fit India's many languages, ways of communication and cultural responses.
+\end{itemize}
+
+\begin{ExampleBox}
+India's diversity requires diverse datasets. Even this single classroom has people from so many states; a disease-detection model would need to incorporate that in-built diversity. If the data is not there, the model gives generalised results and \textbf{AI becomes of no use}.
+\end{ExampleBox}
+
+\subsection{Algorithmic Bias}
+
+\begin{itemize}
+\item AI models are already seen to be \textbf{urban- and male-centric}.
+\item They may \textbf{underperform} for the rural, the poor, tribal communities and women, and \textbf{reproduce existing inequalities} as \textbf{algorithmic inequality}.
+\end{itemize}
+
+\begin{ExampleBox}
+\begin{itemize}
+\item Take a person from a deprived tribe in Jharkhand against urban mainland users: the model was trained on urban private-hospital data and is now applied to the tribal patient. The patient already lacks healthcare access; when the urban-trained model returns false positives and negatives for them, it perpetuates the existing inequality and creates algorithmic inequality.
+\item AI should have addressed this health inequality and helped doctors use AI to set up clinics in such areas. Instead, the model is applied for urban patients and not for the tribal patient, so the benefit stays with those on whom the model was trained.
+\end{itemize}
+\end{ExampleBox}
+
+\subsection{The Black Box Problem}
+
+The \textbf{black box problem} implies that doctors or patients would know the AI's recommendation without understanding how it reached the conclusion.
+
+\begin{itemize}
+\item There is no sound explanation behind the recommendation; when the model is asked for the reason, it starts \textbf{hallucinating} in order to justify its output.
+\item A doctor reading such a diagnosis for a patient cannot establish why a particular suggestion was made.
+\end{itemize}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Technical issue \#1 --- clinical accuracy and patient safety: false positives, false negatives, incorrect clinical recommendations.
+\item Detection errors delay treatment (cancer, TB).
+\item Technical issue \#2 --- data diversity: models do not factor genetic, regional, gender and cultural diversity and may not perform elsewhere.
+\item Technical issue \#3 --- algorithmic bias: urban/male-centric models underperform for rural, poor, tribal and women users and create algorithmic inequality.
+\item Black box problem: recommendations come without an understandable reasoning, and the model hallucinates to justify them.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Data Challenges: Poor and Fragmented Data}
+\begin{KeyConcept}
+\textbf{Without data, there is no AI.}
+\end{KeyConcept}
+
+\begin{itemize}
+\item India suffers from \textbf{poor and fragmented data}.
+\begin{itemize}
+\item Fragmented across hospitals.
+\item Fragmented across ministries.
+\item Most importantly, fragmented across states.
+\end{itemize}
+\item States ruled by different political parties do not share data with one another --- a state ruled by one party will not give its data to a state ruled by another party.
+\begin{itemize}
+\item For example, a state governed by one party would not share data with a state governed by its rival party.
+\end{itemize}
+\item \textbf{Data is oil} --- a highly valuable resource.
+\item The data sits unintegrated across states, laboratories and government schemes.
+\item The consequence is \textbf{limited high-quality data and therefore limited application of AI}. If high-quality data does not exist in India, foreign models must be brought in at a hefty cost, and they will not reflect India's reality.
+\end{itemize}
+
+\begin{ExampleBox}
+\begin{itemize}
+\item Data integration is missing: integrating a child's school attendance data, Poshan Tracker nutrition data and National Health Mission health data would let one understand the child's performance.
+\item With such integration one could check on the child's UIN whether the vaccine was taken or not, trace the child's nutritional standard from age 4--5, and explain why the child tops the school in class 10 --- perhaps through a diet element present from early childhood.
+\item This integration of data is what is missing today.
+\end{itemize}
+\end{ExampleBox}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Without data there is no AI.
+\item India's data is poor and fragmented --- across hospitals, ministries and, most of all, states.
+\item Political rivalry between states blocks data sharing.
+\item Data is oil; it stays unintegrated across states, laboratories and government schemes.
+\item Consequence: limited high-quality data $\rightarrow$ limited application of AI and dependence on costly foreign models.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Ethical Challenges}
+There are certain ethical constraints on AI in health.
+
+\subsection{Informed Consent}
+
+\begin{itemize}
+\item \textbf{Informed consent} of the data is required.
+\item The patient would not know the use of the data, the data sharing, or the \textbf{secondary use} of the data --- which itself leads to ethical challenges.
+\end{itemize}
+
+\subsection{Patient Autonomy}
+
+\begin{KeyConcept}
+Doctors might be \textbf{replaced by machines}, leading to \textbf{compromised patient autonomy} to accept or deny treatment.
+\end{KeyConcept}
+
+\begin{itemize}
+\item If an AI model dictates the treatment (as already happens in private hospitals), autonomous health systems put the patient in the hands of a few multinational corporations that build these AI models.
+\begin{itemize}
+\item Today a patient can seek a second opinion and can talk to the doctor; under an AI-driven framework the patient cannot refuse a treatment that the model has prescribed.
+\end{itemize}
+\item \textbf{Patient autonomy} also includes the right to \textbf{die with dignity} --- the right to deny treatment.
+\begin{itemize}
+\item One cannot be forced to take injections and medicines if one wishes to die peacefully or to practise \textbf{Sallekhana}.
+\item If AI increasingly creates autonomous systems, the patient's right to deny treatment gets compromised.
+\end{itemize}
+\end{itemize}
+
+\subsection{Doctor--Patient Relationship}
+
+\begin{itemize}
+\item AI can lead to the \textbf{weakening of the doctor--patient relationship}.
+\item \textbf{Empathy and contextual judgment} are necessary, because healthcare involves psychological and ethical considerations.
+\item AI excludes the human interface and the humanistic influence of the doctor, thereby evading the human--doctor--patient relationship and the human aspect of treatment.
+\end{itemize}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Ethical constraint 1 --- informed consent: required for data; the patient does not know the use, sharing or secondary use of data.
+\item Ethical constraint 2 --- autonomy: doctors replaced by machines compromise the patient's right to accept or deny treatment.
+\item Patient autonomy includes the right to die with dignity and to practise Sallekhana.
+\item Ethical constraint 3 --- the human dimension: weakening of the doctor--patient relationship, empathy and contextual judgment.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Data Governance Challenges}
+\subsection{Privacy}
+
+\begin{itemize}
+\item AI models require access to \textbf{high-quality but sensitive health information} --- genomic data, reproductive data and mental health data.
+\item This exposes risks of \textbf{hacking, unauthorized sharing, commercial exploitation and dangerous profiling}.
+\end{itemize}
+
+\begin{ExampleBox}
+\begin{itemize}
+\item Several \textbf{paternity suits} have been filed --- secrets hidden inside families for generations have been revealed by genomic mapping.
+\item People who called someone dad or mom discovered that their father or mother was not their biological parent; this was reported in the press last year.
+\end{itemize}
+\end{ExampleBox}
+
+\begin{itemize}
+\item Data can be \textbf{misused}: app downloads and data-based services collect data, and the student data of a coaching institute is oil for others.
+\begin{itemize}
+\item Hence the risk of \textbf{commercial exploitation, hacking and unauthorized sharing}, as happens in coaching institutes.
+\item Whatever apps you keep on your phone share your data.
+\end{itemize}
+\end{itemize}
+
+\begin{GovtPolicy}
+\textbf{DPDP Act as a shield.}
+\begin{itemize}
+\item One can tell an unauthorised caller that one has read the \textbf{DPDP Act} --- section 19, clause 4, sub-clause C --- and will sue them; the caller then stops calling.
+\end{itemize}
+\end{GovtPolicy}
+
+\subsection{Cybersecurity}
+
+\begin{itemize}
+\item AI systems are \textbf{digitally interconnected} and so increase the \textbf{attack surface} of hospitals and national health infrastructure.
+\end{itemize}
+
+\begin{ExampleBox}
+The \textbf{AIIMS ransomware attack} is the example --- such an attack can disrupt \textbf{critical health services}.
+\end{ExampleBox}
+
+\subsection{Data Ownership}
+
+\begin{itemize}
+\item A key question is \textbf{who owns patient data} that is used to train an AI model.
+\end{itemize}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Privacy: AI needs sensitive data (genomic, reproductive, mental health) $\rightarrow$ hacking, unauthorized sharing, commercial exploitation and profiling.
+\item Genomic mapping has triggered paternity suits that exposed long-hidden family secrets.
+\item Data misuse: app downloads and coaching-institute student data carry commercial-exploitation and sharing risks.
+\item Under the DPDP Act one can invoke section 19, clause 4, sub-clause C against unauthorised callers.
+\item Cybersecurity: interconnected AI systems widen the attack surface of hospitals and national health infrastructure (AIIMS ransomware attack).
+\item Data ownership: who owns the patient data used to train the model remains unresolved.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Legal and Regulatory Challenges}
+\subsection{Medical Liability}
+
+\begin{itemize}
+\item Where \textbf{AI caused harm or a wrong treatment}, responsibility is unclear.
+\begin{itemize}
+\item It can involve the doctor who read the output, the hospital, the developer, the software updater, or the device manufacturer.
+\end{itemize}
+\end{itemize}
+
+\subsection{Regulatory Gaps}
+
+\begin{itemize}
+\item Health regulations are designed for \textbf{traditional health systems}, which were static, whereas \textbf{AI-enabled systems are evolving rapidly}.
+\end{itemize}
+
+\begin{DataFact}
+There is \textbf{no separate law} regulating AI in health, and even the rules of the \textbf{DPDP Act, 2023} were notified only recently (in 2026).
+\end{DataFact}
+
+\subsection{Post-Deployment Monitoring}
+
+\begin{itemize}
+\item There is \textbf{no statutory or administrative mechanism} to evaluate post-deployment monitoring.
+\end{itemize}
+
+\begin{ExampleBox}
+\textbf{Emerging industry trend.}
+\begin{itemize}
+\item New companies train AI models and hire people by skill, paying rates based on their engagement, to improve data.
+\item Such a company uses the hired person's skill to improvise on already-available data and then sells it to \textbf{Anthropic/Claude} (and similarly to OpenAI, X and Google).
+\item Instead of training and paying every person for a better model, the big firms have \textbf{outsourced model improvement to individuals}.
+\end{itemize}
+\end{ExampleBox}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Medical liability: when AI causes harm or wrong treatment, who is responsible --- doctor, hospital, developer, software updater or device manufacturer?
+\item Regulatory gap: static traditional-health regulations cannot govern rapidly evolving AI-enabled systems.
+\item No separate law regulates AI in health; DPDP Act 2023 rules were notified only recently (2026).
+\item No statutory or administrative mechanism for post-deployment monitoring.
+\item Big AI firms now outsource data-improvement work to individuals and buy the refined data.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Equity Challenges}
+\begin{CriticalPoint}
+The equity challenge creates a \textbf{digital divide}: urban regions, doctors and hospitals benefit faster than remote, backward regions and primary health centres, so the divide widens.
+\end{CriticalPoint}
+
+\begin{itemize}
+\item AI needs \textbf{digital records, connectivity, electricity, devices and trained personnel} --- the very things lagging regions lack.
+\begin{itemize}
+\item Hence AI benefits those already better connected and leaves the rest further behind.
+\end{itemize}
+\end{itemize}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Equity challenge = digital divide.
+\item Urban regions, doctors and hospitals gain faster than remote/backward regions and primary health centres.
+\item Cause: AI depends on digital records, connectivity, electricity, devices and trained personnel.
+\item Effect: the gap between the connected and the lagging widens.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Other Challenges}
+\begin{itemize}
+\item \textbf{Upskilling} is required: as a student and as an aspirant one has to be very smart, because everything is moving very fast.
+\item \textbf{Dependence on app/product developers} $\rightarrow$ uncertainty in the ownership of health data, \textbf{opaque algorithms}, and difficulty in analysing the rapidly changing pace of AI products.
+\item \textbf{De-skilling} caused by too much dependence on AI models.
+\item \textbf{Cognitive decline}: heavy AI dependence has been felt to weaken general skills and reduce reading speed over time.
+\item \textbf{Limited absorption capacity}: AI might identify a disease, but this becomes fruitful only if India simultaneously has (1) specialists, (2) a referral system, and (3) medicines and treatment capacity.
+\item \textbf{AI-based automation is skill-dependent}, which limits its application at the regional or national level.
+\end{itemize}
+
+\begin{ExampleBox}
+\textbf{De-skilling illustration.}
+\begin{itemize}
+\item Earlier one used a basic sense of direction and analysis to get out of an unfamiliar area onto the main road; today, even the route home is driven by Google Maps, used at least for the ETA.
+\item Likewise, replying to every mail through ChatGPT erodes basic communication and grammatical skills.
+\item The sense of human connection and the ingenuity that people once possessed is being lost.
+\end{itemize}
+\end{ExampleBox}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item Upskilling is essential because the field moves very fast.
+\item Dependence on app/product developers brings uncertainty over health-data ownership and opaque algorithms.
+\item De-skilling and cognitive decline follow from over-reliance on AI (navigation, email, grammar).
+\item Limited absorption capacity: AI diagnosis is fruitful only with specialists, a referral system, and medicines/treatment capacity.
+\item AI-based automation is skill-dependent and thus limited at the regional/national level.
+\end{itemize}
+\end{QuickRevision}
+
+\section{Way Forward and Government Steps}
+\begin{itemize}
+\item The Government of India \textbf{banned GPT (ChatGPT)} through a released order; industry consultants reported that they used to use ChatGPT frequently. The ban came a few months ago.
+\item Such a ban is a \textbf{knee-jerk reaction} and is not the right approach.
+\item Where AI is to be used, hospitals should adopt it for \textbf{billing, cashier, payment and scheduling}.
+\item For the \textbf{steps taken by the Government of India}, refer to the \textbf{addendum notes} (extra material given separately).
+\end{itemize}
+
+\begin{PYQLink}
+All the PYQs on this topic can now be attempted.
+\end{PYQLink}
+
+\begin{QuickRevision}
+\begin{itemize}
+\item The Government of India ordered a ban on GPT (ChatGPT) a few months ago.
+\item The ban is a knee-jerk reaction and not the right approach.
+\item Hospitals can adopt AI for billing, cashier, payment and scheduling.
+\item Government steps are given in the addendum notes.
+\item All PYQs on this topic can now be attempted.
+\end{itemize}
+\end{QuickRevision}
+
