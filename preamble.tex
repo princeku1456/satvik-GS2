@@ -7,6 +7,7 @@
 % ---------- Fonts ----------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{amsmath}
 \usepackage{charter}
 \usepackage{helvet}
 \usepackage{microtype}
@@ -77,8 +78,8 @@
 \setlist[enumerate,1]{leftmargin=18pt,labelsep=6pt,topsep=3pt,itemsep=3pt,parsep=0pt}
 
 % ---------- ONE unified note style — gold border, cream background ----------
-\usepackage[most]{tcolorbox}
-\tcbuselibrary{breakable}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
 \newtcolorbox{note}[1]{
   enhanced, breakable, sharp corners, boxrule=0pt,
   colback=Tint, borderline west={2.2pt}{0pt}{AccentWarm},
