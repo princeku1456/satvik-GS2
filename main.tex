@@ -1,55 +1,62 @@
 % ============================================================
-%  main.tex — master document
-%  Run: pdflatex main.tex   (twice, for correct TOC / page refs)
-%
-%  To add a new chapter:
-%    1. Save the chapter you got from the "chapter prompt" as
-%       chapters/NN-short-slug.tex   (NN = order, e.g. 02, 03 ...)
-%    2. Add one \include{chapters/NN-short-slug} line below.
-%    3. Recompile (pdflatex main.tex, twice).
-%
-%  \includeonly{...} below lets you compile ONLY the chapters you
-%  list there while you're drafting — much faster than rebuilding
-%  the whole book every time. Comment it out (or list every
-%  chapter) for the final full compile, since \includeonly leaves
-%  gaps in the PDF for any chapter you leave out.
+%  main.tex — UPSC GS Paper 2 Study Notes
+%  SCREEN EDITION (single-sided, continuous scroll)
+%  Run: pdflatex main.tex (twice) + a third run for cover/refs
+%  75 lectures grouped into 4 Parts (Polity, Governance, IR, Social Issues)
+%  + Answer-Writing Toolkit.
 % ============================================================
 
-\documentclass[11pt,a4paper,twoside,openright]{book}
+\documentclass[10pt,oneside,openany]{book}
 \input{preamble}
 
-% ---- EDIT THESE for your book ----
 \newcommand{\BookExamEyebrow}{CIVIL SERVICES EXAMINATION}
 \newcommand{\BookExamLine}{UPSC \textbullet\ GENERAL STUDIES --- PAPER 2}
-\newcommand{\BookTitle}{International Relations and Polity \& Governance (Lecture 1 to 76)}
-\newcommand{\BookSubtitle}{Governance, Institutions, Health and India's Foreign Relations}
+\newcommand{\BookTitle}{Polity, Governance, IR \& Social Issues}
+\newcommand{\BookSubtitle}{75 Lectures \textbullet\ 4 Core Modules \textbullet\ Answer-Writing Toolkit}
+\newcommand{\BookEdition}{DIGITAL EDITION}
 \newcommand{\BookDate}{2026}
-% -----------------------------------
+
+\hypersetup{pdftitle={UPSC GS Paper 2: Polity, Governance, IR and Social Issues},
+            pdfsubject={UPSC Civil Services GS Paper 2},
+            pdfkeywords={UPSC, GS2, Polity, Governance, International Relations, Social Issues, 2026}}
 
 % ---- Uncomment and edit to compile only specific chapters while drafting ----
-% \includeonly{chapters/01-supreme-court-child-welfare-fundamental-rights-bail}
+% \includeonly{chapters/04-polity-sc-child-welfare-abortion-bail}
 
 \begin{document}
 \pagenumbering{gobble}
 
-% ---------------- Title page ----------------
+% ---------------- Cover ----------------
 \begin{titlepage}
-\begin{center}
-\vspace*{2.2cm}
-{\color{Grey}\sffamily\fontsize{9.5}{12}\selectfont\MakeUppercase{\BookExamEyebrow}}\\[12pt]
-{\color{Ink}\sffamily\fontsize{10.5}{13}\selectfont \BookExamLine}\\[40pt]
-\textcolor{AccentWarm}{\rule{0.08\textwidth}{2pt}}\hspace{6pt}%
-\textcolor{Accent}{\rule{0.05\textwidth}{2pt}}\hspace{6pt}%
-\textcolor{Hairline}{\rule{0.03\textwidth}{2pt}}\\[28pt]
-{\color{Accent}\sffamily\bfseries\fontsize{28}{34}\selectfont \BookTitle}\\[12pt]
-{\color{Grey}\sffamily\fontsize{14}{18}\selectfont \BookSubtitle}\\[36pt]
-\textcolor{Hairline}{\rule{0.03\textwidth}{2pt}}\hspace{6pt}%
-\textcolor{Accent}{\rule{0.05\textwidth}{2pt}}\hspace{6pt}%
-\textcolor{AccentWarm}{\rule{0.08\textwidth}{2pt}}\\[28pt]
-{\sffamily\fontsize{9.5}{12}\selectfont\color{Grey} Compiled \BookDate}
-\vfill
-\vspace*{1.8cm}
-\end{center}
+\thispagestyle{empty}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[AccentDark] (current page.south west) rectangle (current page.north east);
+  \foreach \r/\o in {45/0.55,65/0.40,85/0.28,105/0.18,125/0.10}{
+    \draw[AccentWarm,opacity=\o,line width=0.7pt]
+      ([xshift=10mm,yshift=22mm]current page.south east) circle (\r mm);}
+  \fill[Accent,opacity=0.55] ([xshift=10mm,yshift=22mm]current page.south east) circle (30mm);
+  \fill[AccentWarm] ([xshift=16mm,yshift=-24mm]current page.north west) rectangle +(2.4mm,13mm);
+  \node[anchor=north west,inner sep=0pt,align=left,text=AccentWarm]
+    at ([xshift=23mm,yshift=-23.5mm]current page.north west)
+    {\sffamily\bfseries\fontsize{8.6}{11}\selectfont\textls[160]{\BookExamEyebrow}};
+  \node[anchor=north west,inner sep=0pt,align=left,text=white]
+    at ([xshift=23mm,yshift=-30mm]current page.north west)
+    {\sffamily\fontsize{9.6}{12}\selectfont\BookExamLine};
+  \node[anchor=south west,inner sep=0pt,text width=0.78\paperwidth,align=left,text=white]
+    at ([xshift=16mm,yshift=-112mm]current page.north west)
+    {\sffamily\bfseries\renewcommand{\baselinestretch}{1}\fontsize{28}{34}\selectfont\spaceskip=0.28em plus 0.1em minus 0.04em\hyphenpenalty=10000 \BookTitle\par};
+  \fill[AccentWarm] ([xshift=16mm,yshift=-119mm]current page.north west) rectangle +(26mm,2.2mm);
+  \node[anchor=north west,inner sep=0pt,text width=0.72\paperwidth,align=left,text=GoldLight]
+    at ([xshift=16mm,yshift=-126mm]current page.north west)
+    {\sffamily\renewcommand{\baselinestretch}{1}\fontsize{12}{17}\selectfont\BookSubtitle\par};
+  \foreach \c [count=\i from 0] in {PartA,PartB,PartC,PartD,PartE}{
+    \fill[\c] ([xshift=16mm+\i*9mm,yshift=26mm]current page.south west) rectangle +(7mm,7mm);}
+  \node[anchor=south west,inner sep=0pt,text=white,align=left]
+    at ([xshift=16mm,yshift=15mm]current page.south west)
+    {\sffamily\bfseries\fontsize{7.6}{10}\selectfont\textls[160]{\BookEdition}%
+     \quad{\color{AccentWarm}\textbullet}\quad\mdseries Compiled \BookDate};
+\end{tikzpicture}
 \end{titlepage}
 
 \clearpage
@@ -59,68 +66,16 @@
 \thispagestyle{plain}
 \clearpage
 
-% ================= CHAPTERS =================
-% One \include per lecture, in serial order (auto-generated from the DOCX content).
-\include{chapters/01-ir-policies-of-developed-world}
-\include{chapters/02-ir-various-diplomacies}
-\include{chapters/03-ir-south-asian-diplomacy-neighbourhood-first}
+% ================= PART 1 : POLITY =================
+\colorlet{PartColor}{PartA}
+\part{Polity}
 \include{chapters/04-polity-sc-child-welfare-abortion-bail}
 \include{chapters/05-polity-bail-abortion-anti-defection}
 \include{chapters/06-gs2-current-affairs-session-1}
 \include{chapters/07-gs2-current-affairs-session-2}
 \include{chapters/08-gs2-current-affairs-session-3}
-\include{chapters/09-malnutrition-part-1}
-\include{chapters/10-malnutrition-part-2}
-\include{chapters/11-malnutrition-part-3}
-\include{chapters/12-obesity-part-1}
-\include{chapters/13-obesity-part-2}
-\include{chapters/14-ir-framework-diaspora}
-\include{chapters/15-diaspora-part-2}
-\include{chapters/16-diaspora-part-4}
-\include{chapters/17-diaspora-part-3}
-\include{chapters/18-sco}
-\include{chapters/19-sco-part-2}
-\include{chapters/20-sco-part-3}
-\include{chapters/21-central-asian-republics}
-\include{chapters/22-india-nepal-relation}
-\include{chapters/23-india-nepal-relation-part-2}
-\include{chapters/24-india-afghanistan-relation}
-\include{chapters/25-indo-afghanistan-part-2}
-\include{chapters/26-nhrc}
-\include{chapters/28-cars-part-2}
-\include{chapters/29-nhrc-part-2}
-\include{chapters/30-nhrc-part-3}
-\include{chapters/31-various-commissions}
-\include{chapters/32-health}
-\include{chapters/33-health-part-2}
-\include{chapters/34-various-commissions-part-2}
-\include{chapters/35-health-part-3}
-\include{chapters/36-health-part-4}
-\include{chapters/37-regulatory-bodies}
-\include{chapters/38-indo-bangladesh-relations}
-\include{chapters/39-indo-bangladesh-part-2}
-\include{chapters/40-brics}
-\include{chapters/41-brics-part-2}
-\include{chapters/42-brics-part-3}
-\include{chapters/43-shg}
-\include{chapters/44-indo-bangladesh-part-3}
-\include{chapters/45-indo-myanmar-relations}
-\include{chapters/46-indo-myanmar-part-2}
-\include{chapters/47-shg-part-2}
-\include{chapters/48-shg-part-3}
-\include{chapters/49-shg-part-4}
-\include{chapters/50-civil-society}
-\include{chapters/51-indo-srilanka-relations}
-\include{chapters/52-indo-srilanka-part-2}
-\include{chapters/53-indo-pak-relations}
 \include{chapters/54-centre-state-relations}
 \include{chapters/55-centre-state-relations-part-2}
-\include{chapters/56-cso-part-2}
-\include{chapters/57-cso-part-3}
-\include{chapters/58-makkah-pact-part-2}
-\include{chapters/59-makkah-pact-part-3}
-\include{chapters/60-indo-pak-relations-2}
-\include{chapters/61-indo-pak-part-2}
 \include{chapters/62-centre-state-relations-part-3}
 \include{chapters/63-centre-state-relations-part-4}
 \include{chapters/64-judiciary}
@@ -129,14 +84,82 @@
 \include{chapters/67-judiciary-part-4}
 \include{chapters/68-judiciary-part-5}
 \include{chapters/69-judiciary-part-6}
+
+% ================= PART 2 : GOVERNANCE =================
+\colorlet{PartColor}{PartB}
+\part{Governance}
+\include{chapters/26-nhrc}
+\include{chapters/29-nhrc-part-2}
+\include{chapters/30-nhrc-part-3}
+\include{chapters/31-various-commissions}
+\include{chapters/34-various-commissions-part-2}
+\include{chapters/37-regulatory-bodies}
+\include{chapters/43-shg}
+\include{chapters/47-shg-part-2}
+\include{chapters/48-shg-part-3}
+\include{chapters/49-shg-part-4}
+\include{chapters/50-civil-society}
+\include{chapters/56-cso-part-2}
+\include{chapters/57-cso-part-3}
+
+% ================= PART 3 : INTERNATIONAL RELATIONS =================
+\colorlet{PartColor}{PartC}
+\part{International Relations}
+\include{chapters/01-ir-policies-of-developed-world}
+\include{chapters/02-ir-various-diplomacies}
+\include{chapters/03-ir-south-asian-diplomacy-neighbourhood-first}
+\include{chapters/14-ir-framework-diaspora}
+\include{chapters/15-diaspora-part-2}
+\include{chapters/17-diaspora-part-3}
+\include{chapters/16-diaspora-part-4}
+\include{chapters/18-sco}
+\include{chapters/19-sco-part-2}
+\include{chapters/20-sco-part-3}
+\include{chapters/21-central-asian-republics}
+\include{chapters/28-cars-part-2}
+\include{chapters/22-india-nepal-relation}
+\include{chapters/23-india-nepal-relation-part-2}
+\include{chapters/24-india-afghanistan-relation}
+\include{chapters/25-indo-afghanistan-part-2}
+\include{chapters/38-indo-bangladesh-relations}
+\include{chapters/39-indo-bangladesh-part-2}
+\include{chapters/44-indo-bangladesh-part-3}
+\include{chapters/45-indo-myanmar-relations}
+\include{chapters/46-indo-myanmar-part-2}
+\include{chapters/51-indo-srilanka-relations}
+\include{chapters/52-indo-srilanka-part-2}
+\include{chapters/53-indo-pak-relations}
+\include{chapters/60-indo-pak-relations-2}
+\include{chapters/61-indo-pak-part-2}
+\include{chapters/40-brics}
+\include{chapters/41-brics-part-2}
+\include{chapters/42-brics-part-3}
+\include{chapters/58-makkah-pact-part-2}
+\include{chapters/59-makkah-pact-part-3}
 \include{chapters/70-analysis-south-asia-diplomacy}
 \include{chapters/71-analysis-south-asia-diplomacy-part-2}
 \include{chapters/72-us-china-rapprochement}
+
+% ================= PART 4 : SOCIAL ISSUES =================
+\colorlet{PartColor}{PartD}
+\part{Social Issues}
+\include{chapters/09-malnutrition-part-1}
+\include{chapters/10-malnutrition-part-2}
+\include{chapters/11-malnutrition-part-3}
+\include{chapters/12-obesity-part-1}
+\include{chapters/13-obesity-part-2}
+\include{chapters/32-health}
+\include{chapters/33-health-part-2}
+\include{chapters/35-health-part-3}
+\include{chapters/36-health-part-4}
 \include{chapters/73-poverty}
 \include{chapters/74-poverty-part-2}
-\include{chapters/75-poverty-part-4}
 \include{chapters/76-poverty-part-3}
-\include{chapters/99-answer-writing-toolkit}
+\include{chapters/75-poverty-part-4}
 
+% ================= ANSWER-WRITING TOOLKIT =================
+\colorlet{PartColor}{PartE}
+\part{Answer-Writing Toolkit}
+\include{chapters/99-answer-writing-toolkit}
 
 \end{document}
